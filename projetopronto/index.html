@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homicídios de Mulheres no Brasil</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+header {
+    background:#2e2e2e;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+/* IMAGENS */
+img {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* 🔥 CARROSSEL */
+.carousel-section {
+    max-width:1000px;
+    margin:60px auto;
+    text-align:center;
+}
+
+.carousel-title {
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.carousel-container {
+    position:relative;
+}
+
+.carousel {
+    overflow:hidden;
+    width:100%;
+}
+
+.carousel-track {
+    display:flex;
+    transition:transform 0.5s ease;
+}
+
+.carousel-track img {
+    width:300px;
+    height:180px;
+    object-fit:contain;
+    margin:0 10px;
+    border-radius:10px;
+    background:#fff;
+}
+
+.carousel-track img:hover {
+    transform:scale(1.05);
+}
+
+.carousel-btn {
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    font-size:30px;
+    cursor:pointer;
+    padding:10px;
+    z-index:10;
+}
+
+.carousel-btn.prev { left:0; }
+.carousel-btn.next { right:0; }
+
+.carousel-btn:hover {
+    background:rgba(0,0,0,0.8);
+}
+
+.container {
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card {
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover { transform:scale(1.03); }
+
+.card img {
+    width:100%;
+    height:auto;
+    max-height:180px;
+    object-fit:contain;
+    background:#ffffff;
+}
+
+.card-content { padding:15px; }
+
+/* MODAL */
+.modal {
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    top:0;
+    left:0;
+    z-index:999;
+}
+
+.modal-content {
+    margin:5% auto;
+    width:90%;
+    max-width:700px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    position:relative;
+}
+
+.modal img {
+    width:100%;
+    max-height:90vh;
+    object-fit:contain;
+}
+
+.close {
+    position:absolute;
+    top:10px;
+    right:20px;
+    font-size:30px;
+    cursor:pointer;
+    color:black;
+}
+
+/* BOTÕES MODAL */
+.nav {
+    position:absolute;
+    top:50%;
+    font-size:40px;
+    color:white;
+    cursor:pointer;
+    transform:translateY(-50%);
+    padding:10px;
+}
+
+.prev { left:20px; }
+.next { right:20px; }
+
+.nav:hover { color:#ccc; }
+
+/* RODAPÉ */
+.footer {
+    margin-top:60px;
+    padding:30px;
+    text-align:center;
+    background:linear-gradient(135deg, #2e2e2e, #2e2e2e);
+    color:white;
+}
+
+.footer h3 {
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.footer p {
+    margin:5px 0;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Homicídios de Mulheres (2018-2022)</h1>
+<p>Projeto de Tópicos de Big Data em Python</p>
+</header>
+
+<!-- CARROSSEL -->
+<div class="carousel-section">
+    <h2 class="carousel-title">A Evolução dos Dados</h2>
+
+    <div class="carousel-container">
+        <button class="carousel-btn prev" onclick="moveCarousel(-1)">❮</button>
+
+        <div class="carousel">
+            <div class="carousel-track" id="carouselTrack">
+                 <img src="imagens/part1.png" onclick="openModalFromCarousel(0)">
+                 <img src="imagens/part2.png" onclick="openModalFromCarousel(1)">
+                 <img src="imagens/part3.png" onclick="openModalFromCarousel(2)">
+                 <img src="imagens/part4.png" onclick="openModalFromCarousel(3)">
+                 <img src="imagens/part5.png" onclick="openModalFromCarousel(4)">
+                 <img src="imagens/part6.png" onclick="openModalFromCarousel(5)">
+                 <img src="imagens/part7.png" onclick="openModalFromCarousel(6)">
+                 <img src="imagens/part8.png" onclick="openModalFromCarousel(7)">
+                 <img src="imagens/part9.png" onclick="openModalFromCarousel(8)">
+                 <img src="imagens/part10.png" onclick="openModalFromCarousel(9)">
+                 <img src="imagens/part11.png" onclick="openModalFromCarousel(10)">
+                 <img src="imagens/part12.png" onclick="openModalFromCarousel(11)">
+                 <img src="imagens/part13.png" onclick="openModalFromCarousel(12)">
+                 <img src="imagens/part14.png" onclick="openModalFromCarousel(13)">
+                 <img src="imagens/part15.png" onclick="openModalFromCarousel(14)">
+                 <img src="imagens/part16.png" onclick="openModalFromCarousel(15)">
+                 <img src="imagens/part17.png" onclick="openModalFromCarousel(16)">
+                 <img src="imagens/part18.png" onclick="openModalFromCarousel(17)">
+                 <img src="imagens/part19.png" onclick="openModalFromCarousel(18)">
+                 <img src="imagens/part20.png" onclick="openModalFromCarousel(19)">
+</div>
+        </div>
+
+        <button class="carousel-btn next" onclick="moveCarousel(1)">❯</button>
+    </div>
+</div>
+
+<div class="container">
+<div class="grid">
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img1.png">
+    <div class="card-content"><b>Gráfico 1 — Evolução temporal:</b> O gráfico de linhas mostra a tendência do total de homicídios de jovens mulheres ao longo dos últimos cinco anos. Essa visualização permite identificar se houve aumento, redução ou estabilidade nos números, refletindo o impacto (ou a ausência) de políticas públicas de enfrentamento à violência de gênero no período.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img2.png">
+    <div class="card-content"><b>Gráfico 2 — Distribuição geográfica (Top 10 estados):</b> O gráfico de barras evidencia quais estados brasileiros concentram o maior número de casos. Estados com maior população tendem a apresentar números absolutos maiores, mas a análise permite identificar onde a violência contra jovens mulheres é mais crítica e onde os esforços de prevenção precisam ser intensificados.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img3.png">
+    <div class="card-content"><b>Gráfico 3 — Comparativo dos 5 estados mais afetados:</b> O gráfico comparativo mostra como cada um dos cinco estados mais afetados se comportou ao longo do período. Essa análise permite identificar estados onde a situação está piorando, melhorando ou se mantendo estável, fornecendo subsídios para direcionar recursos e ações de combate ao feminicídio.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img4.png">
+    <div class="card-content"><b>Gráfico 4 — Heatmap (mapa de calor):</b> O heatmap oferece uma visão completa cruzando todos os estados com todos os anos. As células com cores mais intensas revelam combinações críticas de estado e ano, permitindo identificar rapidamente onde e quando a violência foi mais concentrada.
+</div>
+</div>
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img5.png">
+    <div class="card-content"><b>Gráfico 5 — Distribuição por região:</b> O gráfico de pizza mostra que a região Nordeste concentra a maior proporção de homicídios de jovens mulheres, seguida pela região Norte. Essa análise regional evidencia desigualdades estruturais entre as regiões do país no enfrentamento à violência de gênero.
+</div>
+</div>
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img6.png">
+    <div class="card-content"><b>Gráfico 6 — Boxplot por região:</b> O boxplot revela a dispersão dos dados dentro de cada região. Os pontos individuais sobrepostos permitem identificar outliers — estados com números muito acima da média da sua região.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img7.png">
+    <div class="card-content"><b>Gráfico 7 — Variação percentual ano a ano:</b> O gráfico de variação percentual quantifica o ritmo de mudança. Barras verdes representam queda e vermelhas representam aumento, permitindo avaliar a consistência das tendências.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img8.png">
+    <div class="card-content"><b>Gráfico 8 — Tendência normalizada (comparação entre grupos):</b> Este é um dos gráficos mais reveladores da análise. Ao normalizar os três datasets (homicídios gerais, de mulheres e de jovens mulheres) usando 2018 como base 100%, foi possível comparar diretamente as tendências. O gráfico revela se os homicídios de jovens mulheres estão caindo no mesmo ritmo que os homicídios gerais ou se apresentam um comportamento divergente — indicando que esse grupo pode estar sendo afetado de forma desproporcional.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img9.png">
+    <div class="card-content"><b>Gráfico 9 — Análise proporcional:</b> Os dois subgráficos mostram, respectivamente, qual porcentagem dos homicídios de mulheres corresponde a jovens mulheres, e qual porcentagem do total geral corresponde a mulheres. Mudanças nessas proporções ao longo dos anos revelam se determinados grupos estão sendo proporcionalmente mais ou menos afetados pela violência, independentemente da tendência geral de queda ou aumento.
+</div>
+</div>
+
+<div class="card" onclick="openModal(this)">
+    <img src="imagens/img10.png">
+    <div class="card-content"><b>Gráfico 10 — Variação por região (3 grupos):</b> O gráfico de barras agrupadas compara a variação percentual 2018→2022 dos três grupos em cada região do Brasil. Regiões onde a barra de jovens mulheres destoa significativamente das outras indicam pontos fora da tendência geral — por exemplo, uma região onde os homicídios gerais caíram, mas os de jovens mulheres não acompanharam a mesma queda (ou até aumentaram).
+</div>
+</div>
+
+
+</div>
+</div>
+
+<!--  RODAPÉ -->
+<footer class="footer">
+    <h3>Unimetrocamp Wyden</h3>
+    <p><strong>Alunos:</strong></p>
+    <p>Bruno Rodrigues Ribeiro</p>
+    <p>Marlon Richard Vicente de Vasconcelos</p>
+    <p>Fernanda de Araujo Domingues</p>
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="nav prev" onclick="changeSlide(-1)">❮</div>
+    <div class="nav next" onclick="changeSlide(1)">❯</div>
+
+    <div class="modal-content">
+        <img id="modalImg">
+    </div>
+</div>
+
+<script>
+let currentIndex = 0;
+const images = [
+    "imagens/part1.png",
+    "imagens/part2.png",
+    "imagens/part3.png",
+    "imagens/part4.png",
+    "imagens/part5.png",
+    "imagens/part6.png",
+    "imagens/part7.png",
+    "imagens/part8.png",
+    "imagens/part9.png",
+    "imagens/part10.png",
+    "imagens/part11.png",
+    "imagens/part12.png",
+    "imagens/part13.png",
+    "imagens/part14.png",
+    "imagens/part15.png",
+    "imagens/part16.png",
+    "imagens/part17.png",
+    "imagens/part18.png",
+    "imagens/part19.png",
+    "imagens/part20.png"
+];
+
+function openModal(card) {
+    const img = card.querySelector("img").src;
+    document.getElementById("modalImg").src = img;
+    document.getElementById("modal").style.display = "block";
+}
+
+function openModalFromCarousel(index) {
+    currentIndex = index;
+    document.getElementById("modalImg").src = images[index];
+    document.getElementById("modal").style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+function changeSlide(direction) {
+    currentIndex += direction;
+    if (currentIndex < 0) currentIndex = images.length - 1;
+    if (currentIndex >= images.length) currentIndex = 0;
+    document.getElementById("modalImg").src = images[currentIndex];
+}
+
+function moveCarousel(direction) {
+    const track = document.getElementById("carouselTrack");
+    const scrollAmount = 320;
+    track.style.transform = `translateX(${direction * -scrollAmount}px)`;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homicídios de Mulheres no Brasil (2018 - 2022)</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 15px;
+            overflow: hidden;
+            animation: zoom 0.3s;
+        }
+
+        @keyframes zoom {
+            from {transform: scale(0.7);}
+            to {transform: scale(1);}
+        }
+
+        .modal img {
+            width: 100%;
+        }
+
+        .modal-text {
+            padding: 20px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVO */
+        @media(max-width: 600px){
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Homicídios de Mulheres no Brasil (2018 - 2022)</h1>
+    <p>Desafio Final - Mini Projeto Big Data em Pathon</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+
+        <div class="card" onclick="openModal(this)">
+            <img src="imagens/img1.png">
+            <div class="card-content">
+                <h3>Total de Homicídios (2018–2022)</h3>
+                <p>&ensp;&ensp;Esse gráfico de linha mostra a evolução do número total de homicídios de jovens mulheres no Brasil ao longo de 5 anos.</p>
+                <br><b><p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• Em 2018, o número é o mais alto, com 492 casos.</p></br>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• Em 2019, há uma queda acentuada para 333.</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• Em 2020, ocorre um leve aumento para 352.</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• A partir de 2021, o número volta a cair (297) e continua diminuindo em 2022 (281).</p></b>
+                <br>
+                <p>&ensp;&ensp;O gráfico indica uma tendência de queda ao longo do tempo, apesar de uma pequena alta em 2020. Isso pode sugerir melhora gradual, mas ainda com números preocupantes.</p>
+            </div>
+        </div>
+
+        <div class="card" onclick="openModal(this)">
+            <img src="imagens/img2.png">
+            <div class="card-content">
+                <h3>Top 10 Estados</h3>
+                <p>&ensp;&ensp;Esse gráfico de barras apresenta os estados com maior número total de homicídios de jovens mulheres no período analisado.</p>
+                <p>&ensp;&ensp;O Ceará (CE) lidera com 292 casos, sendo o estado mais crítico.</p>
+                <p>&ensp;&ensp;Em seguida aparecem:</p>
+                <b><p><br>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• Bahia (BA) com 211</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• Amazonas (AM) com 178</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• Rio de Janeiro (RJ) com 143</br></p></b>
+                <br><p>&ensp;&ensp;Os demais estados possuem números menores, como SP (71) e DF (61).</p>
+                <p>&ensp;&ensp;O gráfico evidencia que alguns estados concentram a maior parte dos casos, principalmente no Nordeste e Norte, com destaque para o Ceará.</p></br>
+            </div>
+        </div>
+
+        <div class="card" onclick="openModal(this)">
+            <img src="imagens/img3.png">
+            <div class="card-content">
+                <h3>Comparativo Anual</h3>
+                <p>&ensp;&ensp;Esse gráfico compara, ano a ano, os homicídios em 5 estados mais afetados: CE, BA, AM, RJ e PA.</p>
+                <br><b><p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• O Ceará (CE) começa com número muito alto (105 em 2018) e apresenta queda ao longo dos anos.</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• A Bahia (BA) se mantém relativamente estável, com pequenas variações.</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• O Amazonas (AM) apresenta oscilações, mas sem mudanças bruscas.</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• O Rio de Janeiro (RJ) tem uma queda significativa após 2018, com leve aumento no final.</p>
+                <p>&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;• O Pará (PA) mostra uma queda contínua ao longo do período.</br></b></p>
+                <br><p>&ensp;&ensp;O gráfico mostra que, apesar de todos os estados apresentarem variações, a maioria segue uma tendência de redução, especialmente o Ceará e o Pará. No entanto, ainda há oscilações que indicam instabilidade no controle desses índices.</br></p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <div class="modal-content">
+        <img id="modal-img">
+        <div class="modal-text">
+            <h3 id="modal-title"></h3>
+            <p id="modal-desc"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal(card){
+    const img = card.querySelector("img").src;
+    const title = card.querySelector("h3").innerText;
+    const desc = card.querySelector("p").innerText;
+
+    document.getElementById("modal").style.display = "block";
+    document.getElementById("modal-img").src = img;
+    document.getElementById("modal-title").innerText = title;
+    document.getElementById("modal-desc").innerText = desc;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
